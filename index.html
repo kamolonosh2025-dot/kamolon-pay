@@ -244,7 +244,7 @@ const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentab
 const MONC=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
 const day=86400000,now=Date.now();
 const seed=()=>({
- v4:1,name:'Fahriddin',hide:false,tab:'home',hf:'all',hp:'m',hc:'all',hk:'all',chart:false,banner:true,cashback:2472,
+ v4:1,ini:'SH',name:'Fahriddin',hide:false,tab:'home',hf:'all',hp:'m',hc:'all',hk:'all',chart:false,banner:true,cashback:2472,
  bnpl:{on:false,limit:300000,used:69000,due:'2026-12-25'},
  saved:[{op:'Mobiuz',nm:'Mening raqamim',tel:'+998 88 916 34 64'},{op:'Uzmobile',nm:'Uzmobile',tel:'+998 99 451 63 61'},{op:'Ucell',nm:'Ucell',tel:'+998 94 064 34 64'}],
  home:null,
@@ -299,7 +299,7 @@ const hRow=x=>{const c=catOf(x),d=new Date(x.t);return `<div class="row"><div cl
 I.pie='<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>';
 I.ud='<path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/>';
 function render(){
- $('av').textContent=(S.name||'?').slice(0,2).toUpperCase();
+ $('av').textContent=S.ini||(S.name||'?').slice(0,2).toUpperCase();
  const nn=S.nt.filter(n=>n.new).length;$('bdot').textContent=nn;$('bdot').style.display=nn?'grid':'none';
  $('nav').innerHTML=NAV.map(([id,l,k])=>`<button data-go="${id}" class="${S.tab===id?'on':''}">${ic(k)}${l}</button>`).join('');
  const v=$('view'),B=S.bnpl,m=new Date().getMonth();
@@ -343,7 +343,7 @@ function render(){
   ${h||'<div class="empty">Bu davrda amallar yoʻq</div>'}`;
   $('fp').value=S.hp;$('fc').value=S.hc;$('fk').value=S.hk;
   $('fp').onchange=e=>{S.hp=e.target.value;render()};$('fc').onchange=e=>{S.hc=e.target.value;render()};$('fk').onchange=e=>{S.hk=e.target.value;render()}}
- if(S.tab==='prof')v.innerHTML=`<div class="ttl">Profil</div><div class="bal" style="text-align:center"><div class="ic" style="background:var(--red);width:72px;height:72px;border-radius:50%;margin:0 auto 8px;font-size:26px">${esc((S.name||'?').slice(0,2).toUpperCase())}</div><b style="font-size:20px">${esc(S.name)}</b><div class="hint">Demo hisob</div></div>
+ if(S.tab==='prof')v.innerHTML=`<div class="ttl">Profil</div><div class="bal" style="text-align:center"><div class="ic" style="background:var(--red);width:72px;height:72px;border-radius:50%;margin:0 auto 8px;font-size:26px">${esc(S.ini||(S.name||'?').slice(0,2).toUpperCase())}</div><b style="font-size:20px">${esc(S.name)}</b><div class="hint">Demo hisob</div></div>
  <h2>Sozlamalar</h2><div class="list">
  <button class="row" data-act="rename"><div class="ic" style="background:#6e1022">${ic('user','#fff')}</div><div class="m"><b>Ismni oʻzgartirish</b><small>Yuqoridagi belgida koʻrinadi</small></div></button>
  <button class="row" data-act="hide"><div class="ic" style="background:#25414f">${ic('eye','#fff')}</div><div class="m"><b>Balansni ${S.hide?'koʻrsatish':'yashirish'}</b><small>Hozir: ${S.hide?'yashirilgan':'koʻrinadi'}</small></div></button>
