@@ -214,14 +214,14 @@ const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentab
 const MONC=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
 const day=86400000,now=Date.now();
 const seed=()=>({
- name:'Fahriddin',hide:false,tab:'home',hf:'all',banner:true,cashback:2472,
+ v3:1,name:'Fahriddin',hide:false,tab:'home',hf:'all',banner:true,cashback:2472,
  bnpl:{on:false,limit:300000,used:69000,due:'2026-12-25'},
  saved:[{op:'Mobiuz',nm:'Mening raqamim',tel:'+998 88 916 34 64'},{op:'Uzmobile',nm:'Uzmobile',tel:'+998 99 451 63 61'},{op:'Ucell',nm:'Ucell',tel:'+998 94 064 34 64'}],
  home:null,
  cards:[
-  {id:'c1',name:'Asosiy karta',num:'8600 12•• •••• 4512',bal:4850000,bg:'linear-gradient(135deg,#9c1c33,#5a0d1c)',exp:'08/29'},
-  {id:'c2',name:'Oylik karta',num:'9860 35•• •••• 7740',bal:2316500,bg:'linear-gradient(135deg,#c77700,#7a3b00)',exp:'03/28'},
-  {id:'c3',name:'Jamgʻarma',num:'5614 68•• •••• 0921',bal:12000000,bg:'linear-gradient(135deg,#25414f,#0f1d24)',exp:'11/30'}
+  {id:'c1',name:'Asosiy karta',num:'8600 12•• •••• 4512',bal:120000000,bg:'linear-gradient(135deg,#9c1c33,#5a0d1c)',exp:'08/29'},
+  {id:'c2',name:'Oylik karta',num:'9860 35•• •••• 7740',bal:15700000,bg:'linear-gradient(135deg,#c77700,#7a3b00)',exp:'03/28'},
+  {id:'c3',name:'Jamgʻarma',num:'5614 68•• •••• 0921',bal:45000000,bg:'linear-gradient(135deg,#25414f,#0f1d24)',exp:'11/30'}
  ],
  tx:[
   {t:now-3600e3,n:'Kamolon buyurtma',d:'Labzak filiali, 2 porsiya osh',a:-96000,k:'plov',c:'#9c1c33',card:'c1',g:'pay',cat:'Kamolon'},
@@ -240,7 +240,7 @@ const seed=()=>({
  ]
 });
 let S=seed();
-const save=()=>{try{localStorage.setItem('kpay2',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('kpay3',JSON.stringify(S))}catch(e){}};
 const card=id=>S.cards.find(c=>c.id===id);
 const total=()=>S.cards.reduce((a,c)=>a+c.bal,0);
 const money=n=>S.hide?'••• •••':fmt(n);
@@ -488,8 +488,8 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#scan'))return scan();
  if(e.target.closest('#av'))return ACT.prof();
 });
-const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem('kpay2'))}catch(e){}
- const src=(d&&d.cards&&d.bnpl)?d:saved;S=Object.assign(seed(),src&&src.cards?src:{});render()};
+const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem('kpay3'))}catch(e){}
+ const src=(d&&d.cards&&d.bnpl&&d.v3)?d:saved;S=Object.assign(seed(),src&&src.cards?src:{});render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
