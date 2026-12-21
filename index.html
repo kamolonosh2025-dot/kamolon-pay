@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kamolon Pay</title>
 <meta name="claude:search" content="Kamolon Pay is a test prototype of a mobile wallet app in Uzbek with fake demo money. You can view cards and balance, transfer by card or phone number, pay for mobile, internet, utilities and food orders, use pay-later, cashback, saved payments and a home utilities bundle, and see income and spending. It looks like a phone banking app in pomegranate red and saffron yellow.">
 <meta name="theme-color" content="#9c1c33">
@@ -108,7 +108,8 @@ input:focus,select:focus{border-color:var(--red);outline:none}
 .nt.new{background:light-dark(#fff6e3,#2d1d14)}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#1e1114;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;z-index:20;display:none;max-width:90%}
 
-.top{display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:12px 16px 6px}
+.top{display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 6px}
+html{background:var(--red)}
 .av{width:44px;height:44px;border-radius:50%;border:2px solid var(--sun);background:var(--red2);color:#fff;font-weight:700;font-size:16px}
 .top .sp{flex:1;display:flex;align-items:center;gap:8px;font-weight:700}
 .hero{background:var(--red);color:#fff;margin:0 -16px;padding:6px 16px 70px;text-align:center}
@@ -160,7 +161,6 @@ input:focus,select:focus{border-color:var(--red);outline:none}
 </head>
 <body>
 <div class="phone">
-<div class="demo">Test rejim: barcha pullar va kartalar soxta (demo)</div>
 <div class="top"><button class="av" id="av" aria-label="Profil"></button>
  <div class="sp"></div>
  <button class="ib" id="srch" aria-label="Qidirish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
