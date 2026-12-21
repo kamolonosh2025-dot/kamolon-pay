@@ -156,6 +156,35 @@ html{background:var(--red)}
 .hs .st{margin-top:2px}
 .cat{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:6px 0}
 .cat i{display:block;height:10px;border-radius:5px}
+.full{position:fixed;inset:0;z-index:9;background:var(--bg);display:none;flex-direction:column;max-width:430px;margin:0 auto;padding-top:env(safe-area-inset-top)}
+.full.open{display:flex}
+.fh{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;padding:8px 12px;text-align:center}
+.fh b{display:block;font-size:18px}.fh small{color:var(--mute);font-size:14px}
+.bk{border:0;background:none;width:44px;height:44px;font-size:28px;line-height:1;color:var(--ink)}
+.fb{flex:1;overflow-y:auto;padding:8px 16px}
+.pick{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px;width:100%;border:0;text-align:left;min-height:72px}
+.pick .m{flex:1}.pick b{display:block;font-size:18px}.pick small{color:var(--mute);font-size:13px;font-weight:500}
+.pick>svg,.bk svg{width:22px;height:22px;flex:none;color:var(--mute)}
+.mini svg{width:22px;height:22px}
+.mini{width:56px;height:36px;border-radius:8px;flex:none}
+.swp{display:grid;place-items:center;margin:-8px 0 -8px 44px;position:relative;z-index:1;width:48px;height:30px;border-radius:15px;border:3px solid var(--bg);background:var(--sun);color:var(--red2)}
+.swp svg{width:18px;height:18px}
+.amtbox{margin-top:16px;background:var(--card);border:1.5px solid var(--red);border-radius:16px;height:64px;display:flex;align-items:center;padding:0 16px;font-size:26px;font-weight:700}
+.amtbox.ph{color:var(--mute);font-weight:400;font-size:18px}
+.fhint{color:var(--ok);font-size:14px;font-weight:500;margin:6px 2px}
+.ch2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px}
+.ch2 button{flex:none;border:0;border-radius:16px;height:36px;padding:0 14px;background:light-dark(#efe4d8,#2a1a20);font-size:14px;font-weight:500}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:light-dark(#e3d8cc,#2a1a20)}
+.kp button{height:50px;border:0;border-radius:10px;background:var(--card);font-size:24px;font-weight:500}
+.kp button.n{background:none}
+.flt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}
+.flt select{width:auto;flex:none;height:46px;border-radius:14px;font-weight:600;font-size:16px;padding:0 10px;border:0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:8px;color:#fff;margin-top:4px;font-weight:500}
+.cbp{display:inline-block;background:var(--sun);color:#2a1600;font-size:12px;font-weight:700;border-radius:8px;padding:0 6px;margin-right:4px}
+.dh{display:flex;justify-content:space-between;background:light-dark(#efe4d8,#2a1a20);margin:12px -16px 0;padding:6px 16px;font-size:14px;color:var(--mute);font-weight:500}
+.hl .row{background:none;padding-inline:0}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;color:var(--mute);margin-bottom:4px}
+.io b{display:block;font-size:17px}
 .foot{font-size:13px;color:var(--mute);text-align:center;margin:24px 0 0}
 </style>
 </head>
@@ -170,6 +199,7 @@ html{background:var(--red)}
 <nav id="nav"></nav>
 </div>
 <div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
+<div class="full" id="full"></div>
 <div class="toast" id="toast"></div>
 <script>
 {
@@ -214,7 +244,7 @@ const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentab
 const MONC=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
 const day=86400000,now=Date.now();
 const seed=()=>({
- v3:1,name:'Fahriddin',hide:false,tab:'home',hf:'all',banner:true,cashback:2472,
+ v4:1,name:'Fahriddin',hide:false,tab:'home',hf:'all',hp:'m',hc:'all',hk:'all',chart:false,banner:true,cashback:2472,
  bnpl:{on:false,limit:300000,used:69000,due:'2026-12-25'},
  saved:[{op:'Mobiuz',nm:'Mening raqamim',tel:'+998 88 916 34 64'},{op:'Uzmobile',nm:'Uzmobile',tel:'+998 99 451 63 61'},{op:'Ucell',nm:'Ucell',tel:'+998 94 064 34 64'}],
  home:null,
@@ -224,13 +254,13 @@ const seed=()=>({
   {id:'c3',name:'Jamgʻarma',num:'5614 68•• •••• 0921',bal:45000000,bg:'linear-gradient(135deg,#25414f,#0f1d24)',exp:'11/30'}
  ],
  tx:[
-  {t:now-3600e3,n:'Kamolon buyurtma',d:'Labzak filiali, 2 porsiya osh',a:-96000,k:'plov',c:'#9c1c33',card:'c1',g:'pay',cat:'Kamolon'},
-  {t:now-5*3600e3,n:'Mobil aloqa',d:'+998 90 123 45 67',a:-50000,k:'phone',c:'#2f6fb3',card:'c1',g:'pay',cat:'Mobil aloqa'},
+  {t:now-3600e3,n:'Kamolon buyurtma',d:'Labzak filiali, 2 porsiya osh',a:-96000,k:'plov',c:'#9c1c33',card:'c1',g:'pay',cat:'Kamolon',cb:4800},
+  {t:now-5*3600e3,n:'Mobil aloqa',d:'+998 90 123 45 67',a:-50000,k:'phone',c:'#2f6fb3',card:'c1',g:'pay',cat:'Mobil aloqa',cb:500},
   {t:now-day-2*3600e3,n:'Toʻldirish',d:'Oylik karta → Asosiy karta',a:500000,k:'recv',c:'#1f8a4c',card:'c1',g:'in'},
   {t:now-day-4*3600e3,n:'Elektr energiya',d:'Hisob raqami 0045 1182',a:-184300,k:'bulb',c:'#d98a00',card:'c2',g:'pay',cat:'Kommunal'},
   {t:now-2*day,n:'Oʻtkazma',d:'8600 •••• 3318 kartasiga',a:-300000,k:'send',c:'#6e1022',card:'c1',g:'out',cat:'Oʻtkazmalar',to:'8600 •••• 3318'},
   {t:now-3*day,n:'Ish haqi',d:'Kamolon Osh Markazi',a:3200000,k:'recv',c:'#1f8a4c',card:'c2',g:'in'},
-  {t:now-4*day,n:'Uy interneti',d:'Hisob raqami 7720 015',a:-149000,k:'wifi',c:'#6a3fb0',card:'c2',g:'pay',cat:'Internet va TV'},
+  {t:now-4*day,n:'Uy interneti',d:'Hisob raqami 7720 015',a:-149000,k:'wifi',c:'#6a3fb0',card:'c2',g:'pay',cat:'Internet va TV',cb:1490},
   {t:now-5*day,n:'Oʻtkazma',d:'9860 •••• 2210 kartasiga',a:-120000,k:'send',c:'#6e1022',card:'c1',g:'out',cat:'Oʻtkazmalar',to:'9860 •••• 2210'}
  ],
  nt:[
@@ -240,7 +270,7 @@ const seed=()=>({
  ]
 });
 let S=seed();
-const save=()=>{try{localStorage.setItem('kpay3',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('kpay4',JSON.stringify(S))}catch(e){}};
 const card=id=>S.cards.find(c=>c.id===id);
 const total=()=>S.cards.reduce((a,c)=>a+c.bal,0);
 const money=n=>S.hide?'••• •••':fmt(n);
@@ -261,6 +291,13 @@ I.later='<circle cx="12" cy="12" r="9"/><path d="M12 7v5h4M3 12h2"/>';
 I.gift='<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1"/>';
 I.house='<path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M13 12l-3 4h4l-3 4"/>';
 
+const CC={'Kamolon':'#9c1c33','Mobil aloqa':'#2f6fb3','Kommunal':'#d98a00','Oʻtkazmalar':'#0f8a8a','Internet va TV':'#6a3fb0','Transport':'#2c8a5a','Kirim':'#1f8a4c','Boshqa':'#7a6a66'};
+const catOf=x=>x.cat||(x.a>0?'Kirim':'Boshqa');
+const inPer=t=>{if(S.hp==='all')return true;const d=new Date(t),n=new Date();let y=n.getFullYear(),mm=n.getMonth();if(S.hp==='pm'){mm--;if(mm<0){mm=11;y--}}return d.getMonth()===mm&&d.getFullYear()===y};
+const dLong=t=>{const d=new Date(t);return d.getDate()+'-'+MON[d.getMonth()]+', '+d.getFullYear()};
+const hRow=x=>{const c=catOf(x),d=new Date(x.t);return `<div class="row"><div class="ic" style="background:${x.c}">${ic(x.k,'#fff')}</div><div class="m"><b>${esc(x.n)}</b><span class="tag" style="background:${CC[c]||'#7a6a66'}">${esc(c.toLowerCase())}</span></div><div style="text-align:right"><div class="amt ${x.a>0?'p':''}">${x.a>0?'+':'−'}${S.hide?'•••':fmt(Math.abs(x.a))} soʻm</div><small style="color:var(--mute);font-size:13px">${x.cb?`<span class="cbp">+${fmt(x.cb)} soʻm</span>`:''}${d.toTimeString().slice(0,5)}</small></div></div>`};
+I.pie='<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>';
+I.ud='<path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/>';
 function render(){
  $('av').textContent=(S.name||'?').slice(0,2).toUpperCase();
  const nn=S.nt.filter(n=>n.new).length;$('bdot').textContent=nn;$('bdot').style.display=nn?'grid':'none';
@@ -290,14 +327,22 @@ function render(){
  if(S.tab==='serv'){const T=[['bnpl','Keyinroq toʻlash','later','#6e1022'],['myhome','Mening uyim','house','#c77700'],['cashback','Keshbek','gift','#1f8a4c'],['mycards','Kartalarim','pay','#25414f'],['qr','QR toʻlov','qr','#4a5a6a'],['prof','Profil','user','#9c1c33']];
   v.innerHTML=`<div class="ttl">Servislar</div><div class="pr" style="width:100%;max-width:none;background:linear-gradient(135deg,#9c1c33,#c2412d)" >Kamolon buyurtmalari<small>5 ta filial: ${BR.join(', ')}. Buyurtma uchun 5% keshbek.</small>${ic('plov','#fff')}</div><button class="btn" data-serv="ko">Buyurtmani toʻlash</button>
   <h2>Barcha servislar</h2><div class="grid">${T.map(([a,n,k,c])=>`<button class="tile" data-act="${a}"><div class="ic" style="background:${c}">${ic(k,'#fff')}</div>${n}</button>`).join('')}</div>`}
- if(S.tab==='hist'){const F=[['all','Hammasi'],['pay','Toʻlovlar'],['out','Oʻtkazmalar'],['in','Kirim']];const L=S.tx.filter(x=>S.hf==='all'||x.g===S.hf);
-  const MT=monthTx(),inc=MT.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),out=spent();
-  const cats={};MT.filter(x=>x.a<0).forEach(x=>{const k=x.cat||'Boshqa';cats[k]=(cats[k]||0)-x.a});const CC={'Kamolon':'#9c1c33','Mobil aloqa':'#2f6fb3','Kommunal':'#d98a00','Oʻtkazmalar':'#6e1022','Internet va TV':'#6a3fb0','Transport':'#2c8a5a','Boshqa':'#7a6a66'};
-  const mx=Math.max(1,...Object.values(cats));
-  let h='',last='';L.forEach(x=>{const d=dayLbl(x.t);if(d!==last){if(last)h+='</div>';h+=`<div class="day">${d}</div><div class="list">`;last=d}h+=txRow(x)});if(last)h+='</div>';
-  v.innerHTML=`<div class="ttl">Kirim-chiqim</div><div class="bal"><div class="l">${MONC[m]} oyi</div><div class="pl" style="padding:8px 0 0"><div><span>Kirim</span><b style="color:var(--ok)">+${money(inc)}</b></div><div><span>Chiqim</span><b>−${money(out)}</b></div></div>
-  <div style="margin-top:10px">${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,a])=>`<div class="cat"><span>${k}</span><i style="width:${Math.max(3,a/mx*100)}%;background:${CC[k]||'#7a6a66'}"></i><b>${money(a)}</b></div>`).join('')}</div></div>
-  <h2></h2><div class="tabs">${F.map(([k,l])=>`<button data-hf="${k}" class="${S.hf===k?'on':''}">${l}</button>`).join('')}</div>${h||'<div class="empty">Amallar yoʻq</div>'}`}
+ if(S.tab==='hist'){const cats=[...new Set(S.tx.map(catOf))];
+  const L=S.tx.filter(x=>inPer(x.t)&&(S.hc==='all'||catOf(x)===S.hc)&&(S.hk==='all'||x.card===S.hk));
+  const inc=L.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),out=L.filter(x=>x.a<0).reduce((a,x)=>a-x.a,0);
+  const PL={m:MONC[m]+'dagi',pm:MONC[(m+11)%12]+'dagi',all:'Jami'};
+  const per={};L.forEach(x=>{const k=-x.a;if(x.a<0)per[catOf(x)]=(per[catOf(x)]||0)+k});const mx=Math.max(1,...Object.values(per));
+  let h='',last='';const days={};L.forEach(x=>{const d=dLong(x.t);days[d]=(days[d]||0)+x.a});
+  L.forEach(x=>{const d=dLong(x.t);if(d!==last){if(last)h+='</div>';const s=days[d];h+=`<div class="dh"><span>${d}</span><span>${s>=0?'+':'−'}${money(Math.abs(s))} soʻm</span></div><div class="hl">`;last=d}h+=hRow(x)});if(last)h+='</div>';
+  v.innerHTML=`<div class="fh" style="padding:12px 0 4px"><span></span><b style="font-size:20px">Kirim-chiqim</b><button class="bk" data-act="chart" aria-label="Diagramma">${ic('pie')}</button></div>
+  <div class="flt"><select id="fp" aria-label="Davr"><option value="m">Bu oy</option><option value="pm">Oʻtgan oy</option><option value="all">Hammasi</option></select>
+  <select id="fc" aria-label="Toifalar"><option value="all">Toifalar</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+  <select id="fk" aria-label="Kartalar"><option value="all">Kartalar</option>${S.cards.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
+  <div class="io"><div>${PL[S.hp]} daromadlar<b style="color:var(--ok)">+${money(inc)} soʻm</b></div><div>${PL[S.hp]} xarajatlar<b style="color:var(--bad)">−${money(out)} soʻm</b></div></div>
+  ${S.chart?`<div class="bal" style="margin-top:8px">${Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([k,a])=>`<div class="cat"><span>${esc(k)}</span><i style="width:${Math.max(3,a/mx*100)}%;background:${CC[k]||'#7a6a66'}"></i><b>${money(a)}</b></div>`).join('')||'<div class="hint">Xarajatlar yoʻq</div>'}</div>`:''}
+  ${h||'<div class="empty">Bu davrda amallar yoʻq</div>'}`;
+  $('fp').value=S.hp;$('fc').value=S.hc;$('fk').value=S.hk;
+  $('fp').onchange=e=>{S.hp=e.target.value;render()};$('fc').onchange=e=>{S.hc=e.target.value;render()};$('fk').onchange=e=>{S.hk=e.target.value;render()}}
  if(S.tab==='prof')v.innerHTML=`<div class="ttl">Profil</div><div class="bal" style="text-align:center"><div class="ic" style="background:var(--red);width:72px;height:72px;border-radius:50%;margin:0 auto 8px;font-size:26px">${esc((S.name||'?').slice(0,2).toUpperCase())}</div><b style="font-size:20px">${esc(S.name)}</b><div class="hint">Demo hisob</div></div>
  <h2>Sozlamalar</h2><div class="list">
  <button class="row" data-act="rename"><div class="ic" style="background:#6e1022">${ic('user','#fff')}</div><div class="m"><b>Ismni oʻzgartirish</b><small>Yuqoridagi belgida koʻrinadi</small></div></button>
@@ -358,35 +403,43 @@ function addTx(x){S.tx.unshift({t:Date.now(),...x})}
 function notify(h,b){S.nt.unshift({t:Date.now(),h,b,new:true})}
 
 const NAMES=['A. Karimov','D. Rasulova','S. Toshmatov','M. Yusupova','J. Aliyev'];
-function transfer(pre){
- pre=String(pre||'');
- open(head('Oʻtkazma')+`<label for="tfrom">Qaysi kartadan</label><select id="tfrom">${cardOpts('c1')}</select>
- <label for="tto">Karta yoki telefon raqami</label><input id="tto" inputmode="numeric" placeholder="8600 0000 0000 0000 yoki +998..." autocomplete="off" maxlength="19">
- <div class="hint" id="tname"></div>
- ${amtInput('tamt')}<div class="hint">Komissiya: 0,5% (demo)</div><div class="err" id="terr"></div>
- <button class="btn" id="tgo">Davom etish</button>`);
- const to=$('tto');let kind='';
- const upd=()=>{let d=to.value.replace(/\D/g,'');
-  if(to.value.trim().startsWith('+')||d.startsWith('998')){d=d.slice(0,12);to.value='+'+d.replace(/^(\d{3})(\d{0,2})(\d{0,3})(\d{0,2})(\d{0,2}).*/,(m,a,b,c,e2,f)=>[a,b,c,e2,f].filter(Boolean).join(' '));kind=d.length===12?'tel':''}
-  else{d=d.slice(0,16);to.value=d.replace(/(.{4})/g,'$1 ').trim();kind=d.length===16?'card':''}
-  $('tname').textContent=kind?'Qabul qiluvchi: '+NAMES[+d.slice(-1)%5]+(kind==='tel'?' (telefonga bogʻlangan karta)':'')+' · demo':''};
- to.oninput=upd;
- if(pre.includes('•')){to.value=pre;kind='saved';$('tname').textContent='Avval oʻtkazilgan karta'}else if(pre){to.value=pre;upd()}
- $('tgo').onclick=()=>{
-  const from=card($('tfrom').value),a=num($('tamt').value),err=$('terr');
-  const d=to.value.replace(/\D/g,'');
-  if(!kind)return err.textContent='Karta (16 raqam) yoki telefon raqamini (+998 …) toʻliq kiriting';
-  if(a<1000)return err.textContent='Eng kam summa: 1 000 soʻm';
-  const fee=Math.round(a*.005);
-  if(a+fee>from.bal)return err.textContent='Kartada mablagʻ yetarli emas';
-  const dest=kind==='saved'?pre:kind==='tel'?to.value:d.slice(0,4)+' •••• '+d.slice(-4);
-  confirmOTP([['Kartadan',from.name],['Kimga',dest],['Summa',fmt(a)+' soʻm'],['Komissiya',fmt(fee)+' soʻm'],['Jami',fmt(a+fee)+' soʻm']],()=>{
-   from.bal-=a+fee;
-   addTx({n:'Oʻtkazma',d:dest+(kind==='tel'?' raqamiga':' kartasiga'),a:-(a+fee),k:'send',c:'#6e1022',card:from.id,g:'out',cat:'Oʻtkazmalar',to:dest});
-   notify('Oʻtkazma bajarildi',from.name+': −'+fmt(a+fee)+' soʻm');
-   success('Oʻtkazma bajarildi',a,[['Kartadan',from.name],['Kimga',dest],['Komissiya',fmt(fee)+' soʻm'],['Vaqt',when(Date.now())]]);
-  });
+function parseDest(p){p=String(p||'').trim();if(p.includes('•'))return{label:p,kind:'saved'};const d=p.replace(/\D/g,'');
+ if(p.startsWith('+')||d.startsWith('998')){if(d.length===12)return{label:'+'+d.replace(/(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})/,'$1 $2 $3 $4 $5'),kind:'tel',name:NAMES[+d.slice(-1)%5]}}
+ else if(d.length===16)return{label:d.slice(0,4)+' •••• '+d.slice(-4),kind:'card',name:NAMES[+d.slice(-1)%5]};return null}
+function transfer(pre){const D=parseDest(pre);if(D)return tf(D);
+ open(head('Pul oʻtkazish')+`<label for="tto">Karta yoki telefon raqami</label><input id="tto" inputmode="numeric" placeholder="8600 0000 0000 0000 yoki +998..." autocomplete="off" value="${esc(pre||'')}"><div class="err" id="terr"></div><button class="btn" id="tgo">Davom etish</button>`);
+ $('tgo').onclick=()=>{const D=parseDest($('tto').value);if(!D)return $('terr').textContent='Karta (16 raqam) yoki telefon raqamini (+998 …) toʻliq kiriting';close();tf(D)}}
+function tf(dest){
+ const own=!dest,F=$('full');let fi=0,ti=Math.min(1,S.cards.length-1),amt='';
+ if(own&&S.cards.length<2){toast('Buning uchun kamida 2 ta karta kerak');return}
+ const fee=a=>own||a<=5000000?0:Math.round(a*.005);
+ const draw=()=>{const fr=S.cards[fi],to=own?S.cards[ti]:null,a=+amt||0,f=fee(a),ok=a>=1000&&a+f<=fr.bal&&(!own||fi!==ti);
+  F.innerHTML=`<div class="fh"><button class="bk" id="fx" aria-label="Orqaga">‹</button><div><b>Oʻtkazma</b><small>${own?'Sizning kartangizga':esc(dest.name||'Avval oʻtkazilgan karta')}</small></div><span class="bd" style="position:static;transform:none;border-radius:12px;justify-self:end">${own?'0%':'0,5%'}</span></div>
+  <div class="fb"><button class="pick" id="pf"><div class="mini" style="background:${fr.bg}"></div><div class="m"><b>${money(fr.bal)} soʻm</b><small>•• ${fr.num.slice(-4)} ${esc(fr.name)}</small></div>${ic('ud')}</button>
+  <button class="swp" id="psw" aria-label="Almashtirish" ${own?'':'disabled style="opacity:.5"'}>${ic('swap')}</button>
+  ${own?`<button class="pick" id="pt"><div class="mini" style="background:${to.bg}"></div><div class="m"><b>${money(to.bal)} soʻm</b><small>•• ${to.num.slice(-4)} ${esc(to.name)}</small></div>${ic('ud')}</button>`:`<div class="pick"><div class="mini" style="background:#6e1022;display:grid;place-items:center;color:#fff">${ic('user')}</div><div class="m"><b>${esc(dest.label)}</b><small>${dest.kind==='tel'?'Telefon raqamiga bogʻlangan karta':'Bank kartasi'} · demo</small></div></div>`}
+  <div class="amtbox ${amt?'':'ph'}">${amt?fmt(a)+' soʻm':fmt(fr.bal)+' soʻmgacha'}</div>
+  <div class="fhint" style="${a+f>fr.bal?'color:var(--bad)':''}">${a+f>fr.bal?'Kartada mablagʻ yetarli emas':own?'Oʻz kartalaringiz orasida 0%':'5 000 000 soʻmgacha 0%'+(f?' · komissiya '+fmt(f)+' soʻm':'')}</div>
+  <div class="ch2"><button data-q="all">Hamma pulni</button>${[50000,100000,200000,500000,1000000].map(q=>`<button data-q="${q}">${fmt(q)}</button>`).join('')}</div>
+  <button class="btn" id="fgo" ${ok?'':'disabled'}>Oʻtkazish</button></div>
+  <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="n" data-k="00">00</button><button data-k="0">0</button><button class="n" data-k="del" aria-label="Oʻchirish">⌫</button></div>`;
  };
+ F.onclick=e=>{const t=e.target.closest('button');if(!t)return;const fr=S.cards[fi];
+  if(t.id==='fx'){F.classList.remove('open');return}
+  if(t.id==='pf'){fi=(fi+1)%S.cards.length;if(own&&fi===ti)fi=(fi+1)%S.cards.length}
+  else if(t.id==='pt'){ti=(ti+1)%S.cards.length;if(ti===fi)ti=(ti+1)%S.cards.length}
+  else if(t.id==='psw'&&own){[fi,ti]=[ti,fi]}
+  else if(t.dataset.k){const k=t.dataset.k;amt=k==='del'?amt.slice(0,-1):(amt+k).replace(/^0+/,'').slice(0,11)}
+  else if(t.dataset.q){const q=t.dataset.q;amt=String(q==='all'?(own||fr.bal<=5000000?fr.bal:Math.floor(fr.bal/1.005)):q)}
+  else if(t.id==='fgo'){const fr=S.cards[fi],to=own?S.cards[ti]:null,a=+amt,f=fee(a),lbl=own?to.name:dest.label;
+   return confirmOTP([['Kartadan',fr.name],['Kimga',lbl],['Summa',fmt(a)+' soʻm'],['Komissiya',fmt(f)+' soʻm'],['Jami',fmt(a+f)+' soʻm']],()=>{
+    fr.bal-=a+f;
+    if(own){to.bal+=a;addTx({n:'Kartaga oʻtkazma',d:fr.name+' → '+to.name,a:-a,k:'swap',c:'#0f8a8a',card:fr.id,g:'out',cat:'Oʻtkazmalar'});addTx({n:'Kartaga oʻtkazma',d:fr.name+' → '+to.name,a,k:'recv',c:'#1f8a4c',card:to.id,g:'in',cat:'Oʻtkazmalar'})}
+    else addTx({n:dest.name||'Oʻtkazma',d:lbl+(dest.kind==='tel'?' raqamiga':' kartasiga'),a:-(a+f),k:'send',c:'#0f8a8a',card:fr.id,g:'out',cat:'Oʻtkazmalar',to:lbl});
+    notify('Oʻtkazma bajarildi',fr.name+': −'+fmt(a+f)+' soʻm');F.classList.remove('open');
+    success('Oʻtkazma bajarildi',a,[['Kartadan',fr.name],['Kimga',lbl],['Komissiya',fmt(f)+' soʻm'],['Vaqt',when(Date.now())]])})}
+  draw()};
+ draw();F.classList.add('open');
 }
 function pay(id,pre={}){
  const s=SERV.find(x=>x.id===id),B=S.bnpl;
@@ -407,7 +460,7 @@ function pay(id,pre={}){
   const saveIt=$('psave')?.checked,op=$('pop')?.value,cb=Math.floor(a*s.cb/100),srcN=later?'Keyinroq toʻlash':c.name;
   confirmOTP([['Xizmat',s.n],['Maʼlumot',(op?op+', ':'')+det],['Hisobdan',srcN],['Summa',fmt(a)+' soʻm'],...(cb?[['Keshbek','+'+fmt(cb)+' soʻm']]:[])],()=>{
    if(later)B.used+=a;else c.bal-=a;S.cashback+=cb;
-   addTx({n:s.n,d:det+(later?' · keyinroq':''),a:-a,k:s.k,c:s.c,card:later?'':c.id,g:'pay',cat:s.g});
+   addTx({n:s.n,d:det+(later?' · keyinroq':''),a:-a,k:s.k,c:s.c,card:later?'':c.id,g:'pay',cat:s.g,cb});
    if(saveIt&&!S.saved.some(x=>x.tel===det))S.saved.push({op,nm:op,tel:det});
    if(S.home){const it=S.home.items.find(x=>x.id===id&&('Hisob raqami '+x.acc)===det);if(it)it.debt=Math.max(0,it.debt-a)}
    notify('Toʻlov bajarildi',s.n+': '+fmt(a)+' soʻm'+(cb?', keshbek +'+fmt(cb):'')+(s.f==='order'?'. Yoqimli ishtaha!':''));
@@ -440,13 +493,7 @@ function search(){open(head('Qidirish')+`<input id="qq" placeholder="Xizmat yoki
  const items=[...SERV.map(s=>({n:s.n,k:s.k,c:s.c,f:()=>pay(s.id)})),{n:'Pul oʻtkazish',k:'swap',c:'#6e1022',f:()=>transfer()},{n:'Keyinroq toʻlash',k:'later',c:'#6e1022',f:bnpl},{n:'Mening uyim',k:'house',c:'#c77700',f:myhome},{n:'Keshbek',k:'gift',c:'#1f8a4c',f:cashback},{n:'Kartalarim',k:'pay',c:'#25414f',f:mycards}];
  const draw=()=>{const q=$('qq').value.toLowerCase();const L=items.filter(x=>x.n.toLowerCase().includes(q));$('qr2').innerHTML=L.map((x,i)=>`<button class="row" data-qi="${items.indexOf(x)}"><div class="ic" style="background:${x.c}">${ic(x.k,'#fff')}</div><div class="m"><b>${x.n}</b></div></button>`).join('')||'<div class="empty">Topilmadi</div>'};
  $('qq').oninput=draw;draw();$('qr2').onclick=e=>{const b=e.target.closest('[data-qi]');if(b)items[+b.dataset.qi].f()}}
-function topup(){
- open(head('Kartani toʻldirish')+`<label for="ufrom">Qaysi kartadan</label><select id="ufrom">${cardOpts('c3')}</select><label for="uto">Qaysi kartaga</label><select id="uto">${cardOpts('c1')}</select>${amtInput('uamt')}<div class="err" id="uerr"></div><button class="btn" id="ugo">Toʻldirish</button>`);
- $('ugo').onclick=()=>{const f=card($('ufrom').value),t=card($('uto').value),a=num($('uamt').value),err=$('uerr');
-  if(f===t)return err.textContent='Ikki xil kartani tanlang';if(a<1000)return err.textContent='Eng kam summa: 1 000 soʻm';if(a>f.bal)return err.textContent='Kartada mablagʻ yetarli emas';
-  f.bal-=a;t.bal+=a;addTx({n:'Toʻldirish',d:f.name+' → '+t.name,a:a,k:'recv',c:'#1f8a4c',card:t.id,g:'in'});notify('Kartaga pul tushdi',t.name+': +'+fmt(a)+' soʻm');
-  success('Karta toʻldirildi',a,[['Kartadan',f.name],['Kartaga',t.name],['Vaqt',when(Date.now())]])};
-}
+function topup(){close();tf(null)}
 function cardInfo(id){const c=card(id);const L=S.tx.filter(x=>x.card===id);
  open(head(esc(c.name))+`<div class="cc" style="background:${c.bg};width:100%;flex:none"><div class="t"><span>${esc(c.name)}</span><span>${c.exp}</span></div><div><div class="s">${money(c.bal)} soʻm</div><div class="n">${esc(c.num)}</div></div></div>
  <h2>Shu karta boʻyicha amallar</h2><div class="list">${L.map(txRow).join('')||'<div class="empty">Amallar yoʻq</div>'}</div>
@@ -469,7 +516,7 @@ function qr(){open(head('QR orqali toʻlov')+`<div class="bal" style="text-align
 function rename(){open(head('Ismni oʻzgartirish')+`<label for="rnm">Ism</label><input id="rnm" maxlength="20" value="${esc(S.name)}"><button class="btn" id="rgo">Saqlash</button>`);$('rgo').onclick=()=>{S.name=$('rnm').value.trim()||'Mehmon';close();render()}}
 function reset(){open(head('Demo maʼlumotlarni tiklash')+`<p>Barcha kartalar, balans va tarix boshlangʻich holatga qaytadi.</p><button class="btn" id="rsy">Ha, tiklash</button><button class="btn g x" style="width:100%;border-radius:16px;height:54px;font-size:17px">Bekor qilish</button>`);$('rsy').onclick=()=>{S=seed();close();render();toast('Tiklandi')}}
 
-const ACT={topup,qr,addcard:addCard,rename,reset,bnpl,cashback,myhome,mycards,hide:()=>{S.hide=!S.hide;render()},hideban:()=>{S.banner=false;render()},prof:()=>{S.tab='prof';scrollTo(0,0);render()}};
+const ACT={chart:()=>{S.chart=!S.chart;render()},topup,qr,addcard:addCard,rename,reset,bnpl,cashback,myhome,mycards,hide:()=>{S.hide=!S.hide;render()},hideban:()=>{S.banner=false;render()},prof:()=>{S.tab='prof';scrollTo(0,0);render()}};
 sh.addEventListener('click',e=>{const a=e.target.closest('[data-sact]');if(a)return ACT[a.dataset.sact]();const c=e.target.closest('[data-card]');if(c)return cardInfo(c.dataset.card);const p=e.target.closest('[data-hpay]');if(p){const it=S.home.items.find(x=>x.id===p.dataset.hpay);return pay(it.id,{acc:it.acc,amt:it.debt})}});
 document.addEventListener('click',e=>{
  if(sheet.contains(e.target))return;
@@ -488,8 +535,8 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#scan'))return scan();
  if(e.target.closest('#av'))return ACT.prof();
 });
-const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem('kpay3'))}catch(e){}
- const src=(d&&d.cards&&d.bnpl&&d.v3)?d:saved;S=Object.assign(seed(),src&&src.cards?src:{});render()};
+const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem('kpay4'))}catch(e){}
+ const src=(d&&d.cards&&d.bnpl&&d.v4)?d:saved;S=Object.assign(seed(),src&&src.cards?src:{});render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
