@@ -245,12 +245,12 @@ const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentab
 const MONC=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
 const day=86400000,now=Date.now();
 const seed=()=>({
- v4:1,ini:'SH',name:'Fahriddin',hide:false,tab:'home',hf:'all',hp:'m',hc:'all',hk:'all',chart:false,banner:true,cashback:2472,
+ v4:1,b1:1,ini:'SH',name:'Fahriddin',hide:false,tab:'home',hf:'all',hp:'m',hc:'all',hk:'all',chart:false,banner:true,cashback:2472,
  bnpl:{on:false,limit:300000,used:69000,due:'2026-12-25'},
  saved:[{op:'Mobiuz',nm:'Mening raqamim',tel:'+998 88 916 34 64'},{op:'Uzmobile',nm:'Uzmobile',tel:'+998 99 451 63 61'},{op:'Ucell',nm:'Ucell',tel:'+998 94 064 34 64'}],
  home:null,
  cards:[
-  {id:'c1',name:'Asosiy karta',num:'8600 12•• •••• 4512',bal:120000000,bg:'linear-gradient(135deg,#9c1c33,#5a0d1c)',exp:'08/29'},
+  {id:'c1',name:'Asosiy karta',num:'8600 12•• •••• 4512',bal:285167000,bg:'linear-gradient(135deg,#9c1c33,#5a0d1c)',exp:'08/29'},
   {id:'c2',name:'Oylik karta',num:'9860 35•• •••• 7740',bal:15700000,bg:'linear-gradient(135deg,#c77700,#7a3b00)',exp:'03/28'},
   {id:'c3',name:'Jamgʻarma',num:'5614 68•• •••• 0921',bal:45000000,bg:'linear-gradient(135deg,#25414f,#0f1d24)',exp:'11/30'}
  ],
@@ -537,7 +537,9 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#av'))return ACT.prof();
 });
 const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem('kpay4'))}catch(e){}
- const src=(d&&d.cards&&d.bnpl&&d.v4)?d:saved;S=Object.assign(seed(),src&&src.cards?src:{});render()};
+ const src=(d&&d.cards&&d.bnpl&&d.v4)?d:saved;S=Object.assign(seed(),src&&src.cards?src:{});
+ if(src&&src.cards&&!src.b1&&S.cards[0])S.cards[0].bal=Math.max(0,345867000-S.cards.slice(1).reduce((a,c)=>a+c.bal,0));
+ render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
